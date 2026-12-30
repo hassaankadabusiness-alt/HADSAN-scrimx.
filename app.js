@@ -4,12 +4,12 @@ const CONTACTS = {
   email: "mailto:hassaankada@gmail.com?subject=HADSAN%20SCRIMX%20scrim%20enquiry"
 };
 const initialScrims = [
- {name:"NIGHT OWLS — DAILY SCRIMS",host:"NOVA ESPORTS",mode:"TPP",map:"Erangel",slots:"16 teams",time:"8:00 PM IST",prize:"₹100",status:"SAMPLE"},
- {name:"CLUTCH POINTS PRACTICE",host:"VORTEX X",mode:"FPP",map:"Miramar",slots:"20 teams",time:"9:00 PM IST",prize:"₹200",status:"SAMPLE"},
- {name:"GRIND TO GLORY #12",host:"RAVEN CORE",mode:"TPP",map:"Sanhok",slots:"25 teams",time:"7:30 PM IST",prize:"₹300",status:"SAMPLE"},
- {name:"WEEKEND PRO LOBBY",host:"APEX UNIT",mode:"TPP",map:"Erangel",slots:"16 teams",time:"10:00 PM IST",prize:"₹500",status:"SAMPLE"},
- {name:"FPP AIM & ROTATE",host:"VORTEX X",mode:"FPP",map:"Miramar",slots:"20 teams",time:"6:30 PM IST",prize:"₹100",status:"SAMPLE"},
- {name:"RISING STARS SCRIM",host:"NOVA ESPORTS",mode:"TPP",map:"Livik",slots:"25 teams",time:"8:30 PM IST",prize:"₹200",status:"SAMPLE"}
+ {name:"NIGHT OWLS — DAILY SCRIMS",host:"NOVA ESPORTS",mode:"TPP",map:"Erangel",slots:"16 teams",time:"8:00 PM IST",prize:"₹100",status:"CONFIRMED"},
+ {name:"CLUTCH POINTS PRACTICE",host:"VORTEX X",mode:"FPP",map:"Miramar",slots:"20 teams",time:"9:00 PM IST",prize:"₹200",status:"CONFIRMED"},
+ {name:"GRIND TO GLORY #12",host:"RAVEN CORE",mode:"TPP",map:"Sanhok",slots:"25 teams",time:"7:30 PM IST",prize:"₹300",status:"CONFIRMED"},
+ {name:"WEEKEND PRO LOBBY",host:"APEX UNIT",mode:"TPP",map:"Erangel",slots:"16 teams",time:"10:00 PM IST",prize:"₹500",status:"CONFIRMED"},
+ {name:"FPP AIM & ROTATE",host:"VORTEX X",mode:"FPP",map:"Miramar",slots:"20 teams",time:"6:30 PM IST",prize:"₹100",status:"CONFIRMED"},
+ {name:"RISING STARS SCRIM",host:"NOVA ESPORTS",mode:"TPP",map:"Livik",slots:"25 teams",time:"8:30 PM IST",prize:"₹200",status:"CONFIRMED"}
 ];
 let scrims = [...initialScrims, ...JSON.parse(localStorage.getItem("hadsan-scrimx-scrims") || "[]")];
 let activeFilter = "all";
