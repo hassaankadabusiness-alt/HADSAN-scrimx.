@@ -46,3 +46,8 @@
 .text-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:5px;background:#273820;color:var(--green);font-weight:900;font-size:11px}
 .directory-tag{font-size:8px;color:var(--green);letter-spacing:.6px}
 @media(max-width:650px){.map-card,.map-image-link,.map-card img{height:190px;min-height:190px}.team-directory-table .table-head,.team-directory-table .leader-row{grid-template-columns:1fr 72px}.team-directory-table .leader-row{font-size:9px}.directory-tag{font-size:7px}}
+
+/* Map artwork backgrounds inside every open scrim card */
+.scrim-card{position:relative;isolation:isolate;overflow:hidden;background-color:#101512;background-image:linear-gradient(180deg,rgba(5,9,6,.76),rgba(5,9,6,.91)),var(--scrim-map-image);background-size:cover;background-position:center;background-repeat:no-repeat}
+.scrim-card>*{position:relative;z-index:1}
+.scrim-card:hover{background-image:linear-gradient(180deg,rgba(5,9,6,.64),rgba(5,9,6,.88)),var(--scrim-map-image)}
