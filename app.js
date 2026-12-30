@@ -5,23 +5,24 @@ const CONTACTS = {
 };
 const initialScrims = [
  {name:"NIGHT OWLS — DAILY SCRIMS",host:"NOVA ESPORTS",mode:"TPP",map:"Erangel",slots:"16 teams",time:"8:00 PM IST",prize:"₹100",status:"CONFIRMED"},
- {name:"CLUTCH POINTS PRACTICE",host:"VORTEX X",mode:"FPP",map:"Miramar",slots:"20 teams",time:"9:00 PM IST",prize:"₹200",status:"CONFIRMED"},
+ {name:"CLUTCH POINTS PRACTICE",host:"VORTEX X",mode:"TPP",map:"Miramar",slots:"20 teams",time:"9:00 PM IST",prize:"₹200",status:"CONFIRMED"},
  {name:"GRIND TO GLORY #12",host:"RAVEN CORE",mode:"TPP",map:"Sanhok",slots:"25 teams",time:"7:30 PM IST",prize:"₹300",status:"CONFIRMED"},
  {name:"WEEKEND PRO LOBBY",host:"APEX UNIT",mode:"TPP",map:"Erangel",slots:"16 teams",time:"10:00 PM IST",prize:"₹500",status:"CONFIRMED"},
- {name:"FPP AIM & ROTATE",host:"VORTEX X",mode:"FPP",map:"Miramar",slots:"20 teams",time:"6:30 PM IST",prize:"₹100",status:"CONFIRMED"},
+ {name:"MIRAMAR TPP SCRIM",host:"VORTEX X",mode:"TPP",map:"Miramar",slots:"20 teams",time:"6:30 PM IST",prize:"₹100",status:"CONFIRMED"},
  {name:"RISING STARS SCRIM",host:"NOVA ESPORTS",mode:"TPP",map:"Livik",slots:"25 teams",time:"8:30 PM IST",prize:"₹200",status:"CONFIRMED"}
 ];
 let scrims = [...initialScrims, ...JSON.parse(localStorage.getItem("hadsan-scrimx-scrims") || "[]")];
 let activeFilter = "all";
+const SCRIM_MAP_IMAGES = {Erangel:"https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/erangle.png",Miramar:"https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/miramar.png",Sanhok:"https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/sanhok.png",Livik:"https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/livik.png",Rondo:"https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/erangle.png"};
 const grid = document.getElementById("scrimGrid");
 function escapeHTML(s) {
  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function render() {
  const q = document.getElementById("scrimSearch").value.toLowerCase();
- const list = scrims.filter(s => (activeFilter === "all" || s.mode === activeFilter) && [s.name,s.host,s.map].join(" ").toLowerCase().includes(q));
+ const list = scrims.filter(s => (activeFilter === "all" || s.mode === activeFilter) && (s.mode || "TPP") === "TPP" && [s.name,s.host,s.map].join(" ").toLowerCase().includes(q));
  grid.innerHTML = list.length ? list.map(s => `
- <article class="scrim-card">
+ <article class="scrim-card" style="--scrim-map-image:url('${SCRIM_MAP_IMAGES[s.map] || SCRIM_MAP_IMAGES.Erangel}')">
   <div class="scrim-top"><span>◈ ${escapeHTML(s.mode)} / ${escapeHTML(String(s.map).toUpperCase())}</span><span class="scrim-demo">${escapeHTML(s.status || "OPEN")}</span></div>
   <h3>${escapeHTML(s.name)}</h3><div class="scrim-host">HOSTED BY <b>${escapeHTML(s.host)}</b></div>
   <div class="scrim-prize">PRIZE POOL: ${escapeHTML(s.prize || "Confirm with host")}</div>
