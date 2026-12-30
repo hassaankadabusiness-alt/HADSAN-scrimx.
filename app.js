@@ -25,7 +25,7 @@ function render() {
   <div class="scrim-top"><span>◈ ${escapeHTML(s.mode)} / ${escapeHTML(String(s.map).toUpperCase())}</span><span class="scrim-demo">${escapeHTML(s.status || "OPEN")}</span></div>
   <h3>${escapeHTML(s.name)}</h3><div class="scrim-host">HOSTED BY <b>${escapeHTML(s.host)}</b></div>
   <div class="scrim-prize">PRIZE POOL: ${escapeHTML(s.prize || "Confirm with host")}</div>
-  <div class="scrim-meta"><span>◷ <b>${escapeHTML(s.time)}</b></span><span>▦ ${escapeHTML(s.slots)}</span></div>
+  <div class="scrim-date">${escapeHTML(s.date || "Date to be confirmed")}</div><div class="scrim-meta"><span>◷ <b>${escapeHTML(s.time)}</b></span><span>▦ ${escapeHTML(s.slots)}</span></div>
   <div class="scrim-actions"><a href="${CONTACTS.owner1}" target="_blank" rel="noopener">JOIN — WHATSAPP 1 ↗</a><a href="${CONTACTS.owner2}" target="_blank" rel="noopener">WHATSAPP 2 ↗</a><a href="${CONTACTS.email}">EMAIL SCRIMX ↗</a></div>
  </article>`).join("") : '<div class="empty">No scrims found. Try another search or filter.</div>';
 }
@@ -45,14 +45,28 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideModal();});
 document.getElementById("scrimForm").addEventListener("submit",e=>{
  e.preventDefault();
  const d=Object.fromEntries(new FormData(e.target));
- const s={...d,status:"HOST POSTED"};
+ const s={...d,status:"DRAFT"};
  scrims.unshift(s);
  localStorage.setItem("hadsan-scrimx-scrims",JSON.stringify(scrims.slice(initialScrims.length)));
  render();e.target.reset();hideModal();
  const toast=document.getElementById("toast");
- toast.textContent="SCRIM SAVED IN THIS BROWSER — NOT PUBLIC YET";
+ toast.textContent="DRAFT SAVED IN THIS BROWSER — NOT PUBLIC YET";
  toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),3200);
 });
 document.getElementById("menuBtn").addEventListener("click",()=>document.querySelector(".topbar nav").classList.toggle("open"));
 document.querySelectorAll(".topbar nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".topbar nav").classList.remove("open")));
 render();
+document.getElementById("joinForm").addEventListener("submit", e => {
+ e.preventDefault();
+ const d = Object.fromEntries(new FormData(e.target));
+ const message = [
+  "Hi HADSAN SCRIMX! I want to request a scrim slot.",
+  "Team: " + d.team,
+  "Captain/contact: " + d.captain,
+  "Scrim: " + d.scrim,
+  "Mode: " + d.mode,
+  d.message ? "Message: " + d.message : ""
+ ].filter(Boolean).join("\n");
+ const url = "https://wa.me/918492986304?text=" + encodeURIComponent(message);
+ window.open(url, "_blank", "noopener,noreferrer");
+});
