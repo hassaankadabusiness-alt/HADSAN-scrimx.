@@ -31,3 +31,18 @@
 .full-field{grid-column:1/-1}
 @media(max-width:900px){.org-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.org-grid{grid-template-columns:1fr}.org-logo{width:95px;min-width:95px}.registration-fields{grid-template-columns:1fr}.map-picker{grid-template-columns:1fr}.map-picker>label,.full-field{grid-column:1}.registration-tabs{display:grid;grid-template-columns:1fr 1fr}.registration-tabs button{padding:11px 8px}}
+
+/* Full-map artwork and verified BGMI team directory */
+.map-card{min-height:280px;background:#080d09}
+.map-image-link{display:block;width:100%;height:280px;position:relative;z-index:0;background:#080d09}
+.map-card img{height:280px;object-fit:contain;opacity:1;padding:8px}
+.map-card:after{inset:55% 0 0;background:linear-gradient(transparent,#070b08ed);pointer-events:none}
+.map-card>div{z-index:2}
+.map-image-link:hover img{transform:scale(1.025);opacity:1}
+.team-directory-table .table-head{grid-template-columns:1fr 95px}
+.team-directory-table .leader-row{grid-template-columns:1fr 95px}
+.team-directory-table .leader-team{gap:12px}
+.leader-logo{width:34px;height:34px;object-fit:contain;background:#f4f4f4;border-radius:5px;padding:3px}
+.text-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:5px;background:#273820;color:var(--green);font-weight:900;font-size:11px}
+.directory-tag{font-size:8px;color:var(--green);letter-spacing:.6px}
+@media(max-width:650px){.map-card,.map-image-link,.map-card img{height:190px;min-height:190px}.team-directory-table .table-head,.team-directory-table .leader-row{grid-template-columns:1fr 72px}.team-directory-table .leader-row{font-size:9px}.directory-tag{font-size:7px}}
