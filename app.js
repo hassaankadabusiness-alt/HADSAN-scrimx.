@@ -70,3 +70,48 @@ document.getElementById("joinForm").addEventListener("submit", e => {
  const url = "https://wa.me/918492986304?text=" + encodeURIComponent(message);
  window.open(url, "_blank", "noopener,noreferrer");
 });
+
+/* Player and team registration */
+const registrationForm = document.getElementById("recruitmentForm");
+const registrationTypeInput = document.getElementById("registrationType");
+const playerFields = document.getElementById("playerFields");
+const teamFields = document.getElementById("teamFields");
+function setRegistrationType(type) {
+  registrationTypeInput.value = type;
+  playerFields.hidden = type !== "player";
+  teamFields.hidden = type !== "team";
+  playerFields.querySelectorAll("input,select,textarea").forEach(el => el.required = type === "player" && ["ign","playerContact"].includes(el.name));
+  teamFields.querySelectorAll("input,select,textarea").forEach(el => el.required = type === "team" && ["teamName","manager","teamContact","openRoles"].includes(el.name));
+  document.querySelectorAll("[data-register-type]").forEach(btn => btn.classList.toggle("selected", btn.dataset.registerType === type));
+}
+document.querySelectorAll("[data-register-type]").forEach(btn => btn.addEventListener("click", () => setRegistrationType(btn.dataset.registerType)));
+document.querySelectorAll("[data-open-type]").forEach(link => link.addEventListener("click", () => setRegistrationType(link.dataset.openType)));
+setRegistrationType("player");
+const mapImageByName = {
+  Erangel: "https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/erangle.png",
+  Miramar: "https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/miramar.png",
+  Sanhok: "https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/sanhok.png",
+  Livik: "https://suvamthakur.github.io/Battlegrounds-Mobile-India/images/livik.png"
+};
+const mapSelect = document.getElementById("preferredMap");
+function updateRegistrationMap() {
+  const name = mapSelect.value;
+  document.getElementById("registrationMapImage").src = mapImageByName[name];
+  document.getElementById("registrationMapImage").alt = name + " map preview";
+  document.getElementById("registrationMapName").textContent = name.toUpperCase();
+}
+mapSelect.addEventListener("change", updateRegistrationMap);
+updateRegistrationMap();
+registrationForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(registrationForm));
+  const lines = ["HADSAN SCRIMX — " + (data.registrationType === "player" ? "PLAYER LOOKING FOR A TEAM" : "TEAM LOOKING FOR PLAYERS")];
+  if (data.registrationType === "player") {
+    lines.push("BGMI IGN: " + data.ign, "Contact: " + data.playerContact, "Preferred role: " + data.role, "Experience: " + (data.experience || "Not provided"));
+  } else {
+    lines.push("Team: " + data.teamName, "Manager/captain: " + data.manager, "Contact: " + data.teamContact, "Players needed: " + data.playersNeeded, "Open roles: " + data.openRoles, "Requirements: " + (data.requirements || "Not provided"));
+  }
+  lines.push("Preferred map: " + data.preferredMap);
+  if (data.message) lines.push("Additional message: " + data.message);
+  window.open("https://wa.me/918492986304?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+});
